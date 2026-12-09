@@ -5,13 +5,18 @@
 #import "@preview/ctheorems:2.0.0": *
 #import thm-themes.ams: *
 
-// number 1, 2, 3, … instead of prefixing with the heading number
+// every environment on one shared counter: 1, 2, 3, … with no heading prefix
+#let shared = (counter: "Theorem", base: none, numbering: "1")
 #let sketch = proof.with(supplement: "Proof sketch")
-#let theorem = theorem.with(base: none)
-#let lemma = lemma.with(base: none)
-#let proposition = proposition.with(base: none)
-#let definition = definition.with(base: none)
-#let claim = claim.with(base: none)
+#let theorem = theorem.with(..shared)
+#let lemma = lemma.with(..shared)
+#let proposition = proposition.with(..shared)
+#let definition = definition.with(..shared)
+#let corollary = corollary.with(..shared)
+#let example = example.with(..shared)
+#let conjecture = conjecture.with(..shared)
+#let claim = claim.with(..shared)
+#let remark = remark.with(..shared)
 
 
 
@@ -156,6 +161,13 @@
 #let CAT = $sans("Cat")$
 #let Ps = $sans("P")$
 #let EcatLCL = $EE_#CAT sans("LCL")[O(1)]$
+#let ZPP = $sans("ZPP")$
+#let ZPTIME = $sans("ZPTIME")$
+#let DSPACE = $sans("DSPACE")$
+#let PSPACE = $sans("PSPACE")$
+#let BPCSPACE = $sans("BP")^(epsilon)sans("C")^(delta)sans("SPACE")$
+#let ERandCSPACE = $EE_sans("Rand")sans("BPLCSPACE")$
+#let ECatCSPACE = $EE_(CAT)sans("LCSPACE")$
 
 // ── Reversibility ────────────────────────────
 #let start = $"start"$

@@ -1,25 +1,19 @@
 #import "preamble.typ": *
-#show: init.with(title: "Leo Frankel Thesis Proposal")
+
+#set document(title: "Space-Bounded and Catalytic Computation Thesis Proposal", author: "Leo Frankel")
+#show: init.with(title: "Space-Bounded and Catalytic Computation")
+
+#align(left)[
+  #text(size: 1.5em, weight: "bold")[Space-Bounded and Catalytic Computation]
+  \
+  Leo Frankel Bx Thesis Proposal
+]
+
 #let bin = $"bin"$
 #let cc = $compose$
 #let HALT = $"HALT"_"TM"$
 #let ACC = $"A"_"TM"$
 #let m(content) = $mono("content")$
-
-
-
-\
-*Name:*			Leo Frankel\
-
-*Student ID:*		12388352\
-
-*Bx Thesis Advisor:*	Janos Simon\
-
-*Second Reader:* _to do_
-
-*Thesis Title:*		_ Space-Bounded and Catalytic Computation_\
-
-*Proposal:*
 
 === Background
 In catalytic computation @BCKLS14, a space-bounded machine has, in addition to its work tape, a large catalytic tape with arbitrary initial contents, which it must restore exactly before halting. We write $sans("CSPACE")(s, c)$ for the class of languages decidable by such machines with $s$ bits of work space and $c$ bits of catalytic space, where $c$ is usually taken to be at most $2^(O(s))$. Despite the restoration constraint, the catalytic tape adds power: catalytic logspace, $sans("CL") = sans("CSPACE")(O(log n), "poly"(n))$, satisfies $sans("TC")^1 subs sans("CL") subs sans("ZPP")$ @BCKLS14. So $sans("CL")$ contains problems not known to be in logspace, yet remains within randomized polynomial time.
@@ -52,7 +46,7 @@ A related question is what exact restoration costs. Given a probably-catalytic m
 
 
 === Small workspace
-Most work on catalytic computation concerns the logspace setting. I would also like to look at what a catalytic tape can do when the work space is very small. For ordinary TMs it is known that, with less than roughly $log log n$ work space, a machine can recognize only regular languages.
+Most work on catalytic computation concerns the logspace setting. I would also like to look at what a catalytic tape can do when the work space is very small. For deterministic TMs it is known that, with less than roughly $log log n$ work space, a machine can recognize only regular languages.
 
 A natural question is whether having the catalytic tape changes this bound. That is, whether a machine with $o( log log n)$  work space but a larger catalytic tape can recognize a non-regular language. The usual proof works by bounding the number of configurations the machine can be in as its input head moves ("crossing sequences"). A catalytic machine has far more configurations, but it must restore the tape by the end, so the average number of feasible configurations is smaller. It is not clear whether this requirement limits it enough for a similar argument to go through. More broadly, I am interested in how the power of the catalytic tape changes as the work space shrinks.
 

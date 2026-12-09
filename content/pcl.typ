@@ -1,6 +1,6 @@
 #import "../preamble.typ": *
 
-=== Introduction
+== PCL
 In catalytic computation @BCKLS14, a space-bounded machine has, in addition to its work tape, a large catalytic tape with arbitrary initial contents, which it must restore exactly before halting. Despite this constraint, the catalytic tape adds power. For example, catalytic logspace ($CL$) contains $sans("TC")^1$ @BCKLS14, and so contains problems not known to be in logspace.
 
 A natural question then is how much of this added power depends on the catalytic tape being restored exactly. Koucký, Mertz, and Sami (KMS) study this question via a few classes that can be organized along two axes @KMS26. The first axis is the type of failure: the catalytic tape is either destroyed (with low probability), or the expected number of unrestored bits is bounded. The second axis is what failure is measured over: either the machine's random bits or the initial contents of the catalytic tape. Of the resulting four possible combinations, KMS define only three:
@@ -218,6 +218,3 @@ By @cor:cl, whether $PP#CL$ gains power beyond $CL$ for small values of $delta$ 
 ) <fig:bounds>
 
 @cor:zpp and @lem:zp together show that relaxing restoration as far as $delta = 1 - 1/"poly"(n)$ keeps $PP#CL;[delta]$ within $ZPP$, while relaxing it only as far as $delta = 2^(-n)$ already lets $PP#CL;[delta]$ contain $ZP^*#CLP$. Exact restoration is therefore not what places $CL$ inside of $ZPP$, though it may be what prevents $CL$ from containing $ZP^*#CLP$.
-
-=== References
-#bibliography("../refs.bib", style: "../alpha.csl", title: none)

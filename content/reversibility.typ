@@ -1,10 +1,8 @@
 #import "../preamble.typ": *
 
-=== Reversibility
+== Reversibility
 
-#definition[
-
-  A _catalytic Turing machine_ $mM$ with work space $s$ and catalytic space $c$ is a deterministic Turing machine with a read-only input tape, a work tape of $s(n)$ bits initially blank, and a catalytic tape of $c(n)$ bits that initially holds an arbitrary string $tau in {0,1}^(c(n))$. Each halting state of $mM$ is labeled with an output bit. If $mM$ halts on input $x$ with initial catalytic tape $tau$, we write $mM^tau (x)$ for its output and $C_mM (x, tau)$ for the contents of the catalytic tape when it halts.
+#definition[ A _catalytic Turing machine_ $mM$ with work space $s$ and catalytic space $c$ is a deterministic Turing machine with a read-only input tape, a work tape of $s(n)$ bits initially blank, and a catalytic tape of $c(n)$ bits that initially holds an arbitrary string $tau in {0,1}^(c(n))$. Each halting state of $mM$ is labeled with an output bit. If $mM$ halts on input $x$ with initial catalytic tape $tau$, we write $mM^tau (x)$ for its output and $C_mM (x, tau)$ for the contents of the catalytic tape when it halts.
 ]
 
 Throughout this section, $s >= log n$, $c <= 2^(O(s))$, and $mM$ halts on every input and every initial catalytic tape.

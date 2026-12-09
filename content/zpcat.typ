@@ -1,6 +1,6 @@
 #import "../preamble.typ": *
 
-=== $bold(PP_CAT#CSPACE;(s, c, 1 - 2^(-k)) subs ZP_CAT#CSPACE;(O(s) + k, O(k c)))$
+== $bold(PP_CAT#CSPACE;(s, c, 1 - 2^(-k)) subs ZP_CAT#CSPACE;(O(s) + k, O(k c)))$
 #definition[
   Let $delta: NN -> [0,1]$. A language $L$ is in $PP_CAT#CSPACE;(s, c, delta)$ if there is a deterministic catalytic machine $mM$ with $s(n)$ bits of work space and $c(n)$ bits of catalytic space, halting on every input and every initial catalytic tape, such that for every $x in {0,1}^n$:
   - $mM^tau (x) = L(x)$ for every $tau in {0,1}^(c(n))$, and

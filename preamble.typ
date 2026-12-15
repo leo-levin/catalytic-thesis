@@ -173,3 +173,9 @@
 #let start = $"start"$
 #let up = $arrow.t$
 #let down = $arrow.b$
+
+
+#let show-notes = true
+#let note(body) = if show-notes {
+  block(fill: yellow.lighten(80%), stroke: 0.5pt + orange, inset: 8pt, width: 100%)[*Note:* #body]
+}

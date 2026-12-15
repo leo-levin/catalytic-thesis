@@ -7,7 +7,7 @@
 #block(inset: 10pt, stroke: 0.5pt)[
   *Working draft* (updated #datetime.today().display()). BS thesis, University of
   Chicago, advised by János Simon. These sections are written separately and
-  not yet unified; notation may vary between them. The main result is in.
+  not yet unified. Also notation hasn't been solidifed.
 ]
 
 

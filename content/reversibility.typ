@@ -3,7 +3,7 @@
 #note[There is too much notation in this section I need to pare it down a _lot_.]
 
 
-== Reversibility
+== Walking the Configuration Graph
 
 #definition[ A _catalytic Turing machine_ $mM$ with work space $s$ and catalytic space $c$ is a deterministic Turing machine with a read-only input tape, a work tape of $s(n)$ bits initially blank, and a catalytic tape of $c(n)$ bits that initially holds an arbitrary string $tau in {0,1}^(c(n))$. Each halting state of $mM$ is labeled with an output bit. If $mM$ halts on input $x$ with initial catalytic tape $tau$, we write $mM^tau (x)$ for its output and $C_mM (x, tau)$ for the contents of the catalytic tape when it halts.]
 
@@ -25,9 +25,9 @@ For $tau in {0,1}^c$, the _start configuration_ $start(tau)$ has catalytic tape 
 Since $mM$ halts on $x$ with initial catalytic tape $tau$, applying $Gamma$ repeatedly to $start(tau)$ eventually reaches a halting configuration, which we call $h_tau$. So $mM^tau (x)$ is the output of $h_tau$, and $C_mM (x, tau)$ is the catalytic tape of $h_tau$.
 
 #definition[
-  The _configuration graph_ $gG$ of $mM$ on $x$ has a node for every configuration, including those not reachable from any start configuration, and an edge from $sigma$ to $Gamma(sigma)$ for every non-halting $sigma$.
-
-  Two configurations are in the same _component_ of $gG$ if they are connected by a path in $gG$ with edge directions ignored. For $tau in {0,1}^c$, let $gG_tau$ be the component of $gG$ containing $start(tau)$.
+  The _configuration graph_ of $mM$ on $x$ has a node for every configuration, reachable or not, and
+  an edge from $sigma$ to $Gamma(sigma)$ for every non-halting $sigma$. For $tau in {0,1}^c$, let
+  $gG_tau$ be its _component_ containing $start(tau)$, ignoring edge directions.
 ]
 
 #lemma[
@@ -189,5 +189,3 @@ We say $tau'$ is a _tape of_ $gG_tau$ if $start(tau') in gG_tau$.
   \
   #h(3em) _To do_
 ]
-
-HI

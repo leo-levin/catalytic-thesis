@@ -3,9 +3,9 @@
 #note[There is too much notation in this section I need to pare it down a _lot_.]
 
 
-== Walking the Configuration Graph
+= Walking the Configuration Graph
 
-#definition[ A _catalytic Turing machine_ $mM$ with work space $s$ and catalytic space $c$ is a deterministic Turing machine with a read-only input tape, a work tape of $s(n)$ bits initially blank, and a catalytic tape of $c(n)$ bits that initially holds an arbitrary string $tau in {0,1}^(c(n))$. Each halting state of $mM$ is labeled with an output bit. If $mM$ halts on input $x$ with initial catalytic tape $tau$, we write $mM^tau (x)$ for its output and $C_mM (x, tau)$ for the contents of the catalytic tape when it halts.]
+#definition[ A _catalytic Turing machine_ $mM$ with work space $s$ and catalytic space $c$ is a deterministic Turing machine with a read-only input tape, a work tape of $s(n)$ bits initially blank, and a catalytic tape of $c(n)$ bits that initially holds an arbitrary string $tau in {0,1}^(c(n))$. Each halting state of $mM$ is labeled with an output bit. If $mM$ halts on input $x$ with initial catalytic tape $tau$, we write $mM^tau (x)$ for its output, and say $tau$ is _restored_ (by $mM$ on $x$) if the catalytic tape again holds $tau$ when it halts.]
 
 Throughout this section, $s >= log n$, $c <= 2^(O(s))$, $s$ and $c$ are computable in space $O(s)$,
 and $mM$ halts on every input and every initial catalytic tape. We also fix an input $x in {0,1}^n$. The objects defined below depend on $x$, but we leave it out of the notation.
@@ -22,7 +22,7 @@ The $v$ part has $O(1) + s + O(log n) + O(log s) + O(log c) = O(s)$ bits, using 
 
 For $tau in {0,1}^c$, the _start configuration_ $start(tau)$ has catalytic tape $tau$, the start state, a blank work tape, and all heads at position $0$. We encode $v$ so that $start(tau) = chl tau, 0 dots 0 chr$, so whether a configuration is a start configuration depends only on its $v$ part.
 
-Since $mM$ halts on $x$ with initial catalytic tape $tau$, applying $Gamma$ repeatedly to $start(tau)$ eventually reaches a halting configuration, which we call $h_tau$. So $mM^tau (x)$ is the output of $h_tau$, and $C_mM (x, tau)$ is the catalytic tape of $h_tau$.
+Since $mM$ halts on $x$ with initial catalytic tape $tau$, applying $Gamma$ repeatedly to $start(tau)$ eventually reaches a halting configuration, which we call $h_tau$. So $mM^tau (x)$ is the output of $h_tau$, and $tau$ is restored exactly when $h_tau$ has catalytic tape $tau$.
 
 #definition[
   The _configuration graph_ of $mM$ on $x$ has a node for every configuration, reachable or not, and
@@ -172,7 +172,7 @@ The _tour_ of $gG_tau$ is the list of positions visited by starting at $(h_tau, 
   By the above, every position with configuration in $gG_tau$ is on the tour. Applying $Pi$ to a position on the tour gives the next position on the tour, so applying $Pi$ repeatedly follows the rest of the tour to $(h_tau, up)$, passing only positions with configuration in $gG_tau$.]
 
 #definition[
-  Let $B = {tau in {0,1}^c : C_mM (x, tau) != tau}$. Call $tau$ _first_ if, starting at $(start(tau), up)$ and applying $Pi$, the walk reaches $(h_tau, up)$ before any $(start(tau'), up)$ with $tau' != tau$. Let $F$ be the set of first tapes.
+  Let $B = {tau in {0,1}^c : tau "is not restored"}$. Call $tau$ _first_ if, starting at $(start(tau), up)$ and applying $Pi$, the walk reaches $(h_tau, up)$ before any $(start(tau'), up)$ with $tau' != tau$. Let $F$ be the set of first tapes.
 ]
 
 We say $tau'$ is a _tape of_ $gG_tau$ if $start(tau') in gG_tau$.

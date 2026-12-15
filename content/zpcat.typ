@@ -1,15 +1,15 @@
 #import "../preamble.typ": *
 
-== Simulating Probably-Catalytic Machines with Zero Error
+= Simulating Probably-Catalytic Machines with Zero Error
 #definition[
   Let $delta: NN -> [0,1]$. A language $L$ is in $PP_CAT#CSPACE;(s, c, delta)$ if there is a deterministic catalytic machine $mM$ with $s(n)$ bits of work space and $c(n)$ bits of catalytic space, halting on every input and every initial catalytic tape, such that for every $x in {0,1}^n$:
   - $mM^tau (x) = L(x)$ for every $tau in {0,1}^(c(n))$, and
-  - $abs({tau in {0,1}^(c(n)) : C_mM (x, tau) != tau}) <= delta(n) dot 2^(c(n))$.
+  - at most $delta(n) dot 2^(c(n))$ tapes $tau in {0,1}^(c(n))$ are not restored by $mM$.
 ]
 
 #definition[
   A language $L$ is in $ZP_CAT#CSPACE;(s, c)$ if there is a deterministic catalytic machine $zZ$ with $s(n)$ bits of work space and $c(n)$ bits of catalytic space, halting on every input and every initial catalytic tape, such that for every $x in {0,1}^n$:
-  - $C_zZ (x, tau) = tau$ for every $tau in {0,1}^(c(n))$,
+  - $zZ$ restores every $tau in {0,1}^(c(n))$,
   - $zZ^tau (x) in {L(x), bot}$ for every $tau in {0,1}^(c(n))$, and
   - $abs({tau in {0,1}^(c(n)) : zZ^tau (x) = bot}) <= 1/2 dot 2^(c(n))$.
 ]
@@ -109,7 +109,7 @@ The $ZP_CAT$ machine $zZ$ generates candidate tapes for the $PP_CAT$ $mM$ from i
     PP_CAT#CSPACE;(s, c, 1 - 2^(-k)) subs ZP_CAT#CSPACE;(O(s) + k, O(k c)).
   $
 ]
-#proof[Let $L in PP_CAT#CSPACE;(s, c, 1 - 2^(-k))$ be decided by a machine $mM$, and fix $x in {0,1}^n$. Let $B = {tau in {0,1}^c : C_mM (x, tau) != tau}$ be the set of tapes $mM$ does not restore, so $abs(B) <= (1 - 2^(-k)) 2^c$. Let $Pi$ and $Pi inv$ be the forward and backward walks on positions of $mM$ on $x$.
+#proof[Let $L in PP_CAT#CSPACE;(s, c, 1 - 2^(-k))$ be decided by a machine $mM$, and fix $x in {0,1}^n$. Let $B$ be the set of tapes $mM$ does not restore on $x$, so $abs(B) <= (1 - 2^(-k)) 2^c$. Let $Pi$ and $Pi inv$ be the forward and backward walks on positions of $mM$ on $x$.
 
   Call $tau$ a _first_ tape if, starting at $(start(tau), up)$ and applying $Pi$, the walk reaches $(h_tau, up)$ before any $(start(tau'), up)$ with $tau' != tau$, and let $F subs {0,1}^c$ be the set of first tapes. Each component $gG_tau$ contains exactly one first tape, and all but at most one of its tapes are in $B$ (@first). So
   $
@@ -144,7 +144,7 @@ The $ZP_CAT$ machine $zZ$ generates candidate tapes for the $PP_CAT$ $mM$ from i
 
   The forward walk terminates by @tour, the backward walk terminates because it retraces the forward walk (@undo), and the loop runs $2^(k+1)$ times, so $zZ$ halts on every input and initial tape.
 
-  Note that $zZ$ always restores the catalytic tape. Given catalytic tape $tau$, $zZ$ breaks $tau$ into $w_0, w_1, dots, w_(k), gamma in {0,1}^c$, where $gamma$ initially holds $gamma_0$. The $w_u$ are never written over, and at the start of each iteration $gamma$ holds $gamma_0$: @line:set[line] sets $gamma$ to $gamma_i$, the backward walk retraces the forward walk (@undo) and so ends at $(start(gamma_i), up)$ with $gamma$ holding $gamma_i$, and @line:restore[line] returns $gamma$ to $gamma_0$. Since $zZ$ only outputs after @line:restore[line], $C_zZ (x, tau) = tau$ for every initial tape $tau$.
+  Note that $zZ$ always restores the catalytic tape. Given catalytic tape $tau$, $zZ$ breaks $tau$ into $w_0, w_1, dots, w_(k), gamma in {0,1}^c$, where $gamma$ initially holds $gamma_0$. The $w_u$ are never written over, and at the start of each iteration $gamma$ holds $gamma_0$: @line:set[line] sets $gamma$ to $gamma_i$, the backward walk retraces the forward walk (@undo) and so ends at $(start(gamma_i), up)$ with $gamma$ holding $gamma_i$, and @line:restore[line] returns $gamma$ to $gamma_0$. Since $zZ$ only outputs after @line:restore[line], $zZ$ restores every initial tape $tau$.
 
   The forward walk along $Pi$ stops at a position $(sigma, up)$ with $sigma$ halting exactly when $gamma_i in F$, and then $sigma = h_(gamma_i)$ by @tour. So $r$, the output of $h_(gamma_i)$, is $mM^(gamma_i) (x)$, which is $L(x)$ since $mM$ is always correct. Hence every non-$bot$ output of $zZ$ agrees with $L(x)$.
 

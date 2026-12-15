@@ -5,8 +5,8 @@
 #import "@preview/ctheorems:2.0.0": *
 #import thm-themes.ams: *
 
-// every environment on one shared counter: 1, 2, 3, … with no heading prefix
-#let shared = (counter: "Theorem", base: none, numbering: "1")
+// every environment on one shared counter, numbered within sections: 1.1, 1.2, …, 2.1, …
+#let shared = (counter: "Theorem", base: "heading", base-level: 1, numbering: "1.1")
 #let sketch = proof.with(supplement: "Proof sketch")
 #let theorem = theorem.with(..shared)
 #let lemma = lemma.with(..shared)
@@ -55,6 +55,7 @@
   )
   show heading.where(level: 3): it => [#v(1em)#it#v(-1em)#line(length: 100%)]
   show heading.where(level: 2): it => [#v(1em)#it#v(-1em)#line(length: 100%)]
+  show heading.where(level: 1): it => [#v(1em)#it#v(-1em)#line(length: 100%)]
 
   show math.equation.where(block: true): set block(above: 0.8em, below: 0.6em)
   show math.equation.where(block: false): box
@@ -184,7 +185,8 @@
 #let down = $arrow.b$
 
 
-#let show-notes = true
+#let show-notes = sys.inputs.at("notes", default: "true") == "true" // compile with --input notes=false to hide
 #let note(body) = if show-notes {
   block(fill: yellow.lighten(80%), stroke: 0.5pt + orange, inset: 8pt, width: 100%)[*Note:* #body]
+v(-2em)
 }

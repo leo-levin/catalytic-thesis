@@ -1,19 +1,29 @@
 #import "preamble.typ": *
-#show: init.with(title: "Probably Catalytic Computation")
+#show: init.with(title: "")
 
 = Probably-Catalytic Computation
 \
 
 #block(inset: 10pt, stroke: 0.5pt)[
-  *Working draft* (updated #datetime.today().display()). BS thesis, University of
-  Chicago, advised by János Simon. These sections are written separately and
-  not yet unified. Also notation hasn't been solidifed.
+  *Working draft* (updated #datetime.today().display()). Sections are largely written separately and not yet unified. Also, notation hasn't been solidifed.
 ]
 
 
-#include "content/reversibility.typ"
-#include "content/zpcat.typ"
+#outline(indent: 0pt, target: heading.where(level: 2))
+
+#pagebreak()
+
 #include "content/pcl.typ"
 
-=== Reading List / Bibliography
+#pagebreak()
+
+#include "content/reversibility.typ"
+
+#pagebreak()
+
+#include "content/zpcat.typ"
+
+#pagebreak()
+
+== Reading List / Bibliography
 #bibliography("refs.bib", style: "alpha.csl", full: true, title: none)

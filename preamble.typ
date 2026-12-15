@@ -25,8 +25,11 @@
   show: thm-rules.with(qed-symbol: $square$)
   // extra space above results; proofs keep normal spacing so they stay close to their statement
   show figure.where(kind: "thm-env"): set block(above: 1.8em, below: 0.9em)
-  show figure.where(kind: "thm-env", supplement: [Proof]): set block(above: 0.9em)
-  show figure.where(kind: "thm-env", supplement: [Proof sketch]): set block(above: 0.9em)
+  show figure.where(kind: "thm-env", supplement: [Proof]): set block(above: 0.9em, below: 1.2em)
+  show figure.where(kind: "thm-env", supplement: [Proof sketch]): set block(above: 0.9em, below: 1.2em)
+  // tighter paragraph spacing inside proofs
+  show figure.where(kind: "thm-env", supplement: [Proof]): set par(spacing: 0.9em)
+  show figure.where(kind: "thm-env", supplement: [Proof sketch]): set par(spacing: 0.9em)
   let short = (
     "Theorem": [Thm.],
     "Definition": [Defn.],
@@ -46,7 +49,8 @@
     it
   }
   set page(
-    margin: (x: (21cm - 6in) / 2), // 6in text width on A4
+    paper: "us-letter",
+    margin: (x: 1.5in), // 5.5in text width on letter
     header: context { if counter(page).get().first() > 1 [#title #h(1fr) #counter(page).display("1/1", both: true)] },
   )
   show heading.where(level: 3): it => [#v(1em)#it#v(-1em)#line(length: 100%)]

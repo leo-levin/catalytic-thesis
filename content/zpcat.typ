@@ -1,23 +1,23 @@
 #import "../preamble.typ": *
 
-== $bold(PP_CAT#CSPACE;(s, c, 1 - 2^(-k)) subs ZP_CAT#CSPACE;(O(s) + k, O(k c)))$
+== Simulating Probably-Catalytic Machines with Zero Error
 #definition[
   Let $delta: NN -> [0,1]$. A language $L$ is in $PP_CAT#CSPACE;(s, c, delta)$ if there is a deterministic catalytic machine $mM$ with $s(n)$ bits of work space and $c(n)$ bits of catalytic space, halting on every input and every initial catalytic tape, such that for every $x in {0,1}^n$:
   - $mM^tau (x) = L(x)$ for every $tau in {0,1}^(c(n))$, and
   - $abs({tau in {0,1}^(c(n)) : C_mM (x, tau) != tau}) <= delta(n) dot 2^(c(n))$.
 ]
-\
+
 #definition[
   A language $L$ is in $ZP_CAT#CSPACE;(s, c)$ if there is a deterministic catalytic machine $zZ$ with $s(n)$ bits of work space and $c(n)$ bits of catalytic space, halting on every input and every initial catalytic tape, such that for every $x in {0,1}^n$:
   - $C_zZ (x, tau) = tau$ for every $tau in {0,1}^(c(n))$,
   - $zZ^tau (x) in {L(x), bot}$ for every $tau in {0,1}^(c(n))$, and
   - $abs({tau in {0,1}^(c(n)) : zZ^tau (x) = bot}) <= 1/2 dot 2^(c(n))$.
 ]
-\
+
 We show $PP_CAT#CSPACE;(s, c, 1 - 2^(-k)) subs ZP_CAT#CSPACE;(O(s) + k, O(k c))$.
 
 The $ZP_CAT$ machine $zZ$ generates candidate tapes for the $PP_CAT$ $mM$ from its own catalytic tape and runs a simulation of $mM$ on each generated catalytic tape. The simulation succeeds exactly when the candidate is a _first_ tape, one whose walk reaches a halt before passing any other start. At least a $2^(-k)$ fraction of tapes are first, so about $2^k$ candidates are needed. Fully independent candidates would cost about $2^k c$ catalytic bits. Pairwise independent candidates suffice (@hitting) and cost only $O(k c)$ catalytic bits.
-\
+
 #definition[  Random variables $gamma_1, dots, gamma_N in {0,1}^c$ are  _pairwise independent and uniform_ if for all $i !=j$ and all $y,y' in {0,1}^c$,
   $
     PP[gamma_i = y, gamma_j = y'] = 2^(-2c)

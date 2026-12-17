@@ -3,12 +3,9 @@
 #note[There is too much notation in this section I need to pare it down a _lot_.]
 
 
-= Walking the Configuration Graph
+= Walking the Configuration Graph <sec:walk>
 
-#definition[ A _catalytic Turing machine_ $mM$ with work space $s$ and catalytic space $c$ is a deterministic Turing machine with a read-only input tape, a work tape of $s(n)$ bits initially blank, and a catalytic tape of $c(n)$ bits that initially holds an arbitrary string $tau in {0,1}^(c(n))$. Each halting state of $mM$ is labeled with an output bit. If $mM$ halts on input $x$ with initial catalytic tape $tau$, we write $mM^tau (x)$ for its output, and say $tau$ is _restored_ (by $mM$ on $x$) if the catalytic tape again holds $tau$ when it halts.]
-
-Throughout this section, $s >= log n$, $c <= 2^(O(s))$, $s$ and $c$ are computable in space $O(s)$,
-and $mM$ halts on every input and every initial catalytic tape. We also fix an input $x in {0,1}^n$. The objects defined below depend on $x$, but we leave it out of the notation.
+Throughout this section, we fix a catalytic machine $mM$ (with the assumptions of #xref(<prelims>)) and an input $x in {0,1}^n$. The objects defined below depend on $x$, but we leave it out of the notation. We largely follow @CLMP25[App. B].
 
 #definition[
   A _configuration_ of $mM$ on inputs of length $n$ is a pair $sigma = chl gamma, v chr$, where $gamma in {0,1}^c$ is the contents of the catalytic tape and $v$ records the control state, the contents of the work tape, and the positions of the input, work, and catalytic heads.
@@ -35,7 +32,7 @@ Since $mM$ halts on $x$ with initial catalytic tape $tau$, applying $Gamma$ repe
 ] <tree>
 
 #proof[
-  Treat $gG_tau$ as a multigraph with directions ignored, with $V$ nodes, $ell$ of them halting. Any edge incident to a vertex in $gG_tau$ lies in $gG_tau$, and each non-halting node has exactly one outgoing edge while halting nodes have none, so $gG_tau$ has $V - ell$ edges. Since $gG_tau$ is connected, $V - ell >= V - 1$, so $ell <= 1$. Running $mM$ from $start(tau)$ reaches $h_tau$, so $h_tau in gG_tau$, so $ell = 1$. Hence $gG_tau$ is connected with $V - 1$ edges, so it is a tree.
+  We follow @CLMP25[Claim B.3]. Treat $gG_tau$ as a multigraph with directions ignored, with $V$ nodes, $ell$ of them halting. Any edge incident to a vertex in $gG_tau$ lies in $gG_tau$, and each non-halting node has exactly one outgoing edge while halting nodes have none, so $gG_tau$ has $V - ell$ edges. Since $gG_tau$ is connected, $V - ell >= V - 1$, so $ell <= 1$. Running $mM$ from $start(tau)$ reaches $h_tau$, so $h_tau in gG_tau$, so $ell = 1$. Hence $gG_tau$ is connected with $V - 1$ edges, so it is a tree.
 
   Let $sigma in gG_tau$. The sequence $sigma, Gamma(sigma), Gamma(Gamma(sigma)), dots$ stays in $gG_tau$. If no term of this sequence were halting, then by finiteness some configuration would appear twice, giving a cycle. Since $gG_tau$ is a tree, we must have that for some $k$, $Gamma^k (sigma)$ is a halting configuration in $gG_tau$, so $Gamma^k (sigma) = h_tau$.
 
@@ -60,8 +57,8 @@ possible children. To list the children of $sigma$, we try each possibility $rho
   - $sans("NumChildren")^gamma (v)$: return the number of children of $sigma$, leaving $gamma$ unchanged.
   - $sans("Child")^gamma (v, i)$: for $1 <= i <= sans("NumChildren")^gamma (v)$, change the configuration to the $i$-th child of $sigma$.
 ] <local>
-#proof[
-We follow the standard construction @Lan00 @CLMP25 @KMS26. First, the two "simulation" routines that actually move between configurations:
+#sketch[
+We follow the standard construction @CLMP25[Prop. B.2]; see also @Lan00 @KMS26[Lemma 11]. First, the two "simulation" routines that actually move between configurations:
 - $sans("Parent")$: run one step of $mM$ from $sigma$, changing the configuration to $Gamma(sigma)$.
 - $sans("Child")$: try the possible children of $sigma$ in order, stop at the $i$-th $rho$ with $Gamma(rho) = sigma$, and change the configuration to $rho$.
 
@@ -78,7 +75,7 @@ bits for each check, so each uses $O(s)$ work space.]
 ]
 Informally, $(chl gamma, v chr, down)$ means the walk is about to explore the subtree of $chl gamma, v chr$, and $(chl gamma, v chr, up)$ means it has finished that subtree and is heading back toward the root.
 
-The machines $mM_->$ and $mM_<-$ take a position $(chl gamma, v chr, a)$ with $gamma$ on the catalytic tape and $v, a$ on the work tape.
+The machines $mM_->$ and $mM_<-$ take a position $(chl gamma, v chr, a)$ with $gamma$ on the catalytic tape and $v, a$ on the work tape. They are the machines of @CLMP25[Lemma B.1], with the roles of $up$ and $down$ swapped.
 
 #pseudo(name: $mM^gamma_->(v, a)$)[
   + *If* $a = down$:
@@ -172,7 +169,7 @@ The _tour_ of $gG_tau$ is the list of positions visited by starting at $(h_tau, 
   By the above, every position with configuration in $gG_tau$ is on the tour. Applying $Pi$ to a position on the tour gives the next position on the tour, so applying $Pi$ repeatedly follows the rest of the tour to $(h_tau, up)$, passing only positions with configuration in $gG_tau$.]
 
 #definition[
-  Let $B = {tau in {0,1}^c : tau "is not restored"}$. Call $tau$ _first_ if, starting at $(start(tau), up)$ and applying $Pi$, the walk reaches $(h_tau, up)$ before any $(start(tau'), up)$ with $tau' != tau$. Let $F$ be the set of first tapes.
+  Recall that $B$ is the set of bad tapes. Call $tau$ _first_ if, starting at $(start(tau), up)$ and applying $Pi$, the walk reaches $(h_tau, up)$ before any $(start(tau'), up)$ with $tau' != tau$. Let $F$ be the set of first tapes.
 ]
 
 We say $tau'$ is a _tape of_ $gG_tau$ if $start(tau') in gG_tau$.

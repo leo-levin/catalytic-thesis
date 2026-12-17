@@ -1,5 +1,6 @@
 #import "preamble.typ": *
 #show: init.with(title: "")
-#place(hide(include "content/reversibility.typ"))
+#set heading(numbering: "1.1")
+
 #include "content/zpcat.typ"
 #place(hide(bibliography("refs.bib", style: "alpha.csl", title: none)))

@@ -1,19 +1,6 @@
 #import "../preamble.typ": *
 
-= Simulating Probably-Catalytic Machines with Zero Error
-#definition[
-  Let $delta: NN -> [0,1]$. A language $L$ is in $PP_CAT#CSPACE;(s, c, delta)$ if there is a deterministic catalytic machine $mM$ with $s(n)$ bits of work space and $c(n)$ bits of catalytic space, halting on every input and every initial catalytic tape, such that for every $x in {0,1}^n$:
-  - $mM^tau (x) = L(x)$ for every $tau in {0,1}^(c(n))$, and
-  - at most $delta(n) dot 2^(c(n))$ tapes $tau in {0,1}^(c(n))$ are not restored by $mM$.
-]
-
-#definition[
-  A language $L$ is in $ZP_CAT#CSPACE;(s, c)$ if there is a deterministic catalytic machine $zZ$ with $s(n)$ bits of work space and $c(n)$ bits of catalytic space, halting on every input and every initial catalytic tape, such that for every $x in {0,1}^n$:
-  - $zZ$ restores every $tau in {0,1}^(c(n))$,
-  - $zZ^tau (x) in {L(x), bot}$ for every $tau in {0,1}^(c(n))$, and
-  - $abs({tau in {0,1}^(c(n)) : zZ^tau (x) = bot}) <= 1/2 dot 2^(c(n))$.
-]
-
+= Simulating Probably-Catalytic Machines with Zero Error <sec:zpcat>
 We show $PP_CAT#CSPACE;(s, c, 1 - 2^(-k)) subs ZP_CAT#CSPACE;(O(s) + k, O(k c))$.
 
 The $ZP_CAT$ machine $zZ$ generates candidate tapes for the $PP_CAT$ $mM$ from its own catalytic tape and runs a simulation of $mM$ on each generated catalytic tape. The simulation succeeds exactly when the candidate is a _first_ tape, one whose walk reaches a halt before passing any other start. At least a $2^(-k)$ fraction of tapes are first, so about $2^k$ candidates are needed. Fully independent candidates would cost about $2^k c$ catalytic bits. Pairwise independent candidates suffice (@hitting) and cost only $O(k c)$ catalytic bits.
@@ -101,8 +88,9 @@ The $ZP_CAT$ machine $zZ$ generates candidate tapes for the $PP_CAT$ $mM$ from i
   $
   where the last step is @diff. Since $i != j$ were arbitrary labels, this is the definition of pairwise independent and uniform for the $2^m$ strings $gamma_i$.]
 
-#remark[The $m+1$ uniformly random strings $w_0, dots, w_(m-1), gamma_0$ give $2^m$ pairwise independent $gamma_i$'s, one for each subset of the $w_u$'s.]
 
+We build on @CLMP25[Thm. 2.7] and @KMS26[Thms 39–40]:
+#v(-1em)
 #theorem[
   Let $s >= log n$, $c <= 2^O(s)$, and $1 <= k <= 2^O(s)$, where $c$ and $k$ are computable in space $O(s)$. Then
   $
@@ -111,7 +99,7 @@ The $ZP_CAT$ machine $zZ$ generates candidate tapes for the $PP_CAT$ $mM$ from i
 ]
 #proof[Let $L in PP_CAT#CSPACE;(s, c, 1 - 2^(-k))$ be decided by a machine $mM$, and fix $x in {0,1}^n$. Let $B$ be the set of tapes $mM$ does not restore on $x$, so $abs(B) <= (1 - 2^(-k)) 2^c$. Let $Pi$ and $Pi inv$ be the forward and backward walks on positions of $mM$ on $x$.
 
-  Call $tau$ a _first_ tape if, starting at $(start(tau), up)$ and applying $Pi$, the walk reaches $(h_tau, up)$ before any $(start(tau'), up)$ with $tau' != tau$, and let $F subs {0,1}^c$ be the set of first tapes. Each component $gG_tau$ contains exactly one first tape, and all but at most one of its tapes are in $B$ (@first). So
+  Call $tau$ a _first_ tape if, starting at $(start(tau), up)$ and applying $Pi$, the walk reaches $(h_tau, up)$ before any $(start(tau'), up)$ with $tau' != tau$, and let $F subs {0,1}^c$ be the set of first tapes. Each component $gG_tau$ contains exactly one first tape, and all but at most one of its tapes are in $B$ (#xref(<first>)). So
   $
     2^c - abs(F) <= abs(B) <= (1 - 2^(-k)) 2^c,
   $
@@ -128,7 +116,7 @@ The $ZP_CAT$ machine $zZ$ generates candidate tapes for the $PP_CAT$ $mM$ from i
       + $p <- (start(gamma), up)$
       + *Repeat:*
         + $p <- Pi(p)$
-      + *until* $p = (sigma, up)$ with $sigma$ halting or a start config #comment[Terminates by @tour]
+      + *until* $p = (sigma, up)$ with $sigma$ halting or a start config #comment[Terminates by #xref(<tour>)]
       + *If* $sigma$ is halting:
         + $r <-$ output of $sigma$
       + *Else*
@@ -142,11 +130,11 @@ The $ZP_CAT$ machine $zZ$ generates candidate tapes for the $PP_CAT$ $mM$ from i
     + *Output* $bot$
   ]
 
-  The forward walk terminates by @tour, the backward walk terminates because it retraces the forward walk (@undo), and the loop runs $2^(k+1)$ times, so $zZ$ halts on every input and initial tape.
+  The forward walk terminates by #xref(<tour>), the backward walk terminates because it retraces the forward walk (#xref(<undo>)), and the loop runs $2^(k+1)$ times, so $zZ$ halts on every input and initial tape.
 
-  Note that $zZ$ always restores the catalytic tape. Given catalytic tape $tau$, $zZ$ breaks $tau$ into $w_0, w_1, dots, w_(k), gamma in {0,1}^c$, where $gamma$ initially holds $gamma_0$. The $w_u$ are never written over, and at the start of each iteration $gamma$ holds $gamma_0$: @line:set[line] sets $gamma$ to $gamma_i$, the backward walk retraces the forward walk (@undo) and so ends at $(start(gamma_i), up)$ with $gamma$ holding $gamma_i$, and @line:restore[line] returns $gamma$ to $gamma_0$. Since $zZ$ only outputs after @line:restore[line], $zZ$ restores every initial tape $tau$.
+  Note that $zZ$ always restores the catalytic tape. Given catalytic tape $tau$, $zZ$ breaks $tau$ into $w_0, w_1, dots, w_(k), gamma in {0,1}^c$, where $gamma$ initially holds $gamma_0$. The $w_u$ are never written over, and at the start of each iteration $gamma$ holds $gamma_0$: @line:set[line] sets $gamma$ to $gamma_i$, the backward walk retraces the forward walk (#xref(<undo>)) and so ends at $(start(gamma_i), up)$ with $gamma$ holding $gamma_i$, and @line:restore[line] returns $gamma$ to $gamma_0$. Since $zZ$ only outputs after @line:restore[line], $zZ$ restores every initial tape $tau$.
 
-  The forward walk along $Pi$ stops at a position $(sigma, up)$ with $sigma$ halting exactly when $gamma_i in F$, and then $sigma = h_(gamma_i)$ by @tour. So $r$, the output of $h_(gamma_i)$, is $mM^(gamma_i) (x)$, which is $L(x)$ since $mM$ is always correct. Hence every non-$bot$ output of $zZ$ agrees with $L(x)$.
+  The forward walk along $Pi$ stops at a position $(sigma, up)$ with $sigma$ halting exactly when $gamma_i in F$, and then $sigma = h_(gamma_i)$ by #xref(<tour>). So $r$, the output of $h_(gamma_i)$, is $mM^(gamma_i) (x)$, which is $L(x)$ since $mM$ is always correct. Hence every non-$bot$ output of $zZ$ agrees with $L(x)$.
 
   $zZ$ outputs $bot$ exactly when no $gamma_i$ is in $F$. If $tau$ is uniform, then $w_0, dots, w_(k), gamma_0$ are independent and uniform, so the $2^(k+1)$ strings $gamma_i$ are pairwise independent and uniform by @sampler (with $m = k + 1$). Since $F$ depends only on $mM$ and $x$, @hitting gives
   $
@@ -154,4 +142,4 @@ The $ZP_CAT$ machine $zZ$ generates candidate tapes for the $PP_CAT$ $mM$ from i
   $
   So $zZ$ outputs $bot$ on no more than half of initial tapes.
 
-  Finally, the work tape holds the loop counter $i$ ($k+1$ bits), the block index and bit position used to compute $W_i$ ($O(log k + log c)$ bits), and $r$, the $v$ part and direction bit of $p$, and scratch space for $Pi$ and $Pi inv$ ($O(s)$ bits, by @local). Since $log c = O(s)$, this is $O(s) + k$, and the catalytic tape has $(k+2)c = O(k c)$ bits. Therefore $L in ZP_CAT#CSPACE;(O(s) + k, O(k c))$.]
+  Finally, the work tape holds the loop counter $i$ ($k+1$ bits), the block index and bit position used to compute $W_i$ ($O(log k + log c)$ bits), and $r$, the $v$ part and direction bit of $p$, and scratch space for $Pi$ and $Pi inv$ ($O(s)$ bits, by #xref(<local>)). Since $log c = O(s)$, this is $O(s) + k$, and the catalytic tape has $(k+2)c = O(k c)$ bits. Therefore $L in ZP_CAT#CSPACE;(O(s) + k, O(k c))$.]

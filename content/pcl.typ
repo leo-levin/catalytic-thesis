@@ -1,7 +1,7 @@
 #import "../preamble.typ": *
 
-= Probably-Catalytic Logspace
-In catalytic computation @BCKLS14, a space-bounded machine has, in addition to its work tape, a large catalytic tape with arbitrary initial contents, which it must restore exactly before halting. Despite this constraint, the catalytic tape adds power. For example, catalytic logspace ($CL$) contains $sans("TC")^1$ @BCKLS14, and so contains problems not known to be in logspace.
+= Probably-Catalytic Logspace <sec:pcl>
+In catalytic computation @BCKLS14, a space-bounded machine has, in addition to its work tape, a large catalytic tape with arbitrary initial contents, which it must restore exactly before halting. Despite this constraint, the catalytic tape adds power. For example, catalytic logspace ($CL$) contains $sans("TC")^1$ @BCKLS14[Thm. 3], and so contains problems not known to be in logspace.
 
 A natural question then is how much of this added power depends on the catalytic tape being restored exactly. Koucký, Mertz, and Sami (KMS) study this question via a few classes that can be organized along two axes @KMS26. The first axis is the type of failure: the catalytic tape is either destroyed (with low probability), or the expected number of unrestored bits is bounded. The second axis is what failure is measured over: either the machine's random bits or the initial contents of the catalytic tape. Of the resulting four possible combinations, KMS define only three:
 
@@ -10,9 +10,9 @@ A natural question then is how much of this added power depends on the catalytic
     columns: 3,
     align: left + horizon,
     inset: 7pt,
-    stroke: 0.5pt,
+    stroke: 0.5pt + fg,
     table.header([], [*Randomness*], [*Cat. Tape Contents*]),
-    [*Destroy tape*], $BPCSPACE$, [],
+    [*Destroy tape*], $BPCSPACE$, [#line(length: 25%)],
     [*Expected unrestored*], $ERandCSPACE$, $ECatCSPACE$,
   ),
   caption: [Robust catalytic classes @KMS26],
@@ -26,7 +26,7 @@ These three classes, KMS suggest, "seem to capture all remaining natural models 
 
 $PP_CAT#CSPACE$ likely collapses, much as KMS expect for variants beyond their three clusters. Which class it collapses to, however, depends on $delta$. When $delta = 0$, the tape must always be restored, so $PP_CAT#CSPACE;(s, c, 0) = #CSPACE;(s, c)$. When $delta = 1$, it never needs to be restored, so $PP_CAT#CSPACE;(s, c, 1) = #DSPACE;(O(s + c))$. Thus $delta$ is a parameter, running from pure catalytic space to ordinary space. At what point do larger values of $delta$ start to add power beyond $CSPACE$?
 
-We show that $PP_CAT#CL;[delta]$, the logspace version of $PP_CAT#CSPACE$, is contained in $ZPP$ whenever $delta <= 1 - 1/"poly"(n)$, the same upper bound known for $CL$ @BCKLS14. Extending this bound to $delta = 1 - n^(-log n)$, or lowering it to $Ps$, would resolve open problems. However, $PP_CAT#CL$ may gain power beyond $CL$ for much smaller values of $delta$. Already at $delta = 2^(-n)$, $PP_CAT#CL;[delta]$ contains $ZP^*#CLP$, a zero-error randomized class known to contain $CL$, so $PP_CAT#CL$ offers a new route to the open question of whether $CL = ZP^*#CLP$ @KMS26.
+We show that $PP_CAT#CL;[delta]$, the logspace version of $PP_CAT#CSPACE$, is contained in $ZPP$ whenever $delta <= 1 - 1/"poly"(n)$, the same upper bound known for $CL$ @BCKLS14[Thm. 5]. Extending this bound to $delta = 1 - n^(-log n)$, or lowering it to $Ps$, would resolve open problems. However, $PP_CAT#CL$ may gain power beyond $CL$ for much smaller values of $delta$. Already at $delta = 2^(-n)$, $PP_CAT#CL;[delta]$ contains $ZP^*#CLP$, a zero-error randomized class known to contain $CL$, so $PP_CAT#CL$ offers a new route to the open question of whether $CL = ZP^*#CLP$ @KMS26.
 
 == Preliminaries
 We first fix the catalytic model, then define $PP_CAT#CSPACE$, which relaxes its requirement that the catalytic tape be restored exactly.
@@ -73,7 +73,7 @@ A $PP_CAT#CSPACE$ machine may fail to restore up to a $delta$ fraction of its ca
 ] <thm:main>
 
 #proof[
-  Let $L in PP_CAT#CSPACE;(s, c, delta)$ be decided by a machine $mM$, and fix $x in {0,1}^n$. For $tau in {0,1}^c$, let the _runtime_ $T(tau)$ be the number of steps $mM^tau (x)$ takes before halting, and let $V_tau$ be the set of configurations it visits. Let
+  We largely follow the proof of @BCKLS14[Thm. 5]. Let $L in PP_CAT#CSPACE;(s, c, delta)$ be decided by a machine $mM$, and fix $x in {0,1}^n$. For $tau in {0,1}^c$, let the _runtime_ $T(tau)$ be the number of steps $mM^tau (x)$ takes before halting, and let $V_tau$ be the set of configurations it visits. Let
   $
     G = {tau in {0,1}^c : tau "is restored"}
   $
@@ -179,7 +179,7 @@ For small $delta$, the question is not how tightly $PP_CAT#CL;[delta]$ can be bo
 ] <lem:zp>
 
 #sketch[
-  By @KMS26, $ZP^*#CLP = ZP_CAT#CLP$, where a $ZP_CAT#CLP$ machine always restores its tape, outputs $bot$ on at most half of initial tapes, and answers correctly otherwise. Adapting the proof of their Theorem 38, a $PP_CAT#CL$ machine can run such a machine on $n$ separate segments of its tape and output the first answer. If all $n$ runs output $bot$, which happens on at most a $2^(-n)$ fraction of initial tapes, it erases one segment and searches it for contents on which the $ZP_CAT#CLP$ machine answers. In this case, the catalytic tape is destroyed.
+  By @KMS26[Thm. 40], $ZP^*#CLP = ZP_CAT#CLP$, where a $ZP_CAT#CLP$ machine always restores its tape, outputs $bot$ on at most half of initial tapes, and answers correctly otherwise. Adapting the proof of their Theorem 38, a $PP_CAT#CL$ machine can run such a machine on $n$ separate segments of its tape and output the first answer. If all $n$ runs output $bot$, which happens on at most a $2^(-n)$ fraction of initial tapes, it erases one segment and searches it for contents on which the $ZP_CAT#CLP$ machine answers. In this case, the catalytic tape is destroyed.
 ]
 
 #corollary[
@@ -192,7 +192,7 @@ For small $delta$, the question is not how tightly $PP_CAT#CL;[delta]$ can be bo
 
 By @cor:cl, whether $PP_CAT#CL$ gains power beyond $CL$ for small values of $delta$ is tied to whether $CL = ZP^*#CLP$. KMS note that proving $CL = ZP^*#CLP$ would yield novel derandomizations. Showing $PP_CAT#CL;[2^(-n)] = CL$ would be one route to these results. At the other extreme, if for every polynomial $q$, $delta(n) < 2^(-q(n))$ for all large $n$, then $delta(n) < 2^(-c(n))$ for large $n$ whenever $c(n) = "poly"(n)$, so $PP_CAT#CL;[delta] = CL$, again handling shorter inputs by table lookup. Across the full range of $delta$, then:
 
-#let tick(lbl) = (align(right, lbl), grid.cell(colspan: 2, line(length: 100%, stroke: 0.8pt)), [])
+#let tick(lbl) = (align(right, lbl), grid.cell(colspan: 2, line(length: 100%, stroke: 0.8pt + fg)), [])
 #let region(body) = ([], [], [], pad(left: 1em, y: 0.6em, body))
 
 #figure(
@@ -201,7 +201,7 @@ By @cor:cl, whether $PP_CAT#CL$ gains power beyond $CL$ for small values of $del
     align: (right + horizon, horizon, horizon, left + horizon),
     column-gutter: 0pt,
     row-gutter: 0pt,
-    grid.vline(x: 2, stroke: 0.8pt),
+    grid.vline(x: 2, stroke: 0.8pt + fg),
     ..tick($delta = 1$),
     ..region($PP_CAT#CL;[delta] = PSPACE$),
     ..tick($1 - 2^(-"poly"(n))$),

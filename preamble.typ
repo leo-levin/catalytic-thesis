@@ -20,6 +20,12 @@
 
 
 
+// ── Dark mode (preview only) ─────────────────
+// default "true" = dark preview; set to "false" for a light preview. thesispub passes --input dark=false so the public PDF stays light
+#let dark = sys.inputs.at("dark", default: "false") == "true"
+#let fg = if dark { rgb("#d8d8d8") } else { black }
+#let bg = if dark { rgb("#1e1e1e") } else { white }
+
 // ── Page setup ───────────────────────────────
 #let init(title: "", author: "Leo Frankel", body) = {
   show: thm-rules.with(qed-symbol: $square$)
@@ -50,9 +56,13 @@
   }
   set page(
     paper: "us-letter",
+    fill: bg,
     margin: (x: 1.5in), // 5.5in text width on letter
     header: context { if counter(page).get().first() > 1 [#title #h(1fr) #counter(page).display("1/1", both: true)] },
   )
+  set text(fill: fg)
+  set line(stroke: fg)
+  set table(stroke: fg)
   show heading.where(level: 3): it => [#v(1em)#it#v(-1em)#line(length: 100%)]
   show heading.where(level: 2): it => [#v(1em)#it#v(-1em)#line(length: 100%)]
   show heading.where(level: 1): it => [#v(1em)#it#v(-1em)#line(length: 100%)]
@@ -70,7 +80,7 @@
 
 #let comment(body) = {
   h(1fr)
-  text(fill: luma(110), size: 0.9em)[#body]
+  text(fill: if dark { luma(150) } else { luma(110) }, size: 0.9em)[#body]
 }
 #let numbered(body) = math.equation(
   block: true,
@@ -83,6 +93,11 @@
   },
   body,
 )
+// Cross-file reference: prints "??" instead of erroring when the label isn't in the
+// document (e.g. previewing one section alone). Use for refs to other content files.
+#let xref(target, ..args) = context {
+  if query(target).len() > 0 { ref(target, ..args) } else { text(fill: red)[??] }
+}
 #let qed = {
   h(1fr)
   $square$
@@ -90,7 +105,7 @@
 }
 
 #let pseudo(name: none, content) = block(
-  fill: luma(240),
+  fill: if dark { luma(45) } else { luma(240) },
   inset: (x: 2em, y: .5em),
   radius: 4pt,
   width: 100%,
@@ -187,6 +202,6 @@
 
 #let show-notes = sys.inputs.at("notes", default: "true") == "true" // compile with --input notes=false to hide
 #let note(body) = if show-notes {
-  block(fill: yellow.lighten(80%), stroke: 0.5pt + orange, inset: 8pt, width: 100%)[*Note:* #body]
+  block(fill: if dark { rgb("#4a4220") } else { yellow.lighten(80%) }, stroke: 0.5pt + orange, inset: 8pt, width: 100%)[*Note:* #body]
 v(-2em)
 }
